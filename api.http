@@ -1,0 +1,62 @@
+### Get all companies (expect [])
+GET http://localhost:8080/api/companies
+
+### Create a company
+POST http://localhost:8080/api/companies
+Content-Type: application/json
+
+{
+  "name": "Acme Ltd",
+  "address": "1 Main St",
+  "phoneNumber": "028-1234-567",
+  "email": "info@acme.com"
+}
+> {% client.global.set("companyId", response.body.id); %}
+
+### Get all workers (expect [])
+GET http://localhost:8080/api/workers
+
+### Create a worker
+POST http://localhost:8080/api/workers
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "dateOfBirth": "2001-05-14",
+  "niNumber": "QQ123456A",
+  "address": "2 High Rd",
+  "phoneNumber": "07123 456789",
+  "email": "jane.doe@example.com"
+}
+> {% client.global.set("workerId", response.body.id); %}
+
+### Create a job (uses captured IDs)
+POST http://localhost:8080/api/jobs
+Content-Type: application/json
+
+{
+  "description": "Night shift packing",
+  "date": "2025-08-20",
+  "company": { "id": {{companyId}} },
+  "worker":  { "id": {{workerId}} }
+}
+> {% client.global.set("jobId", response.body.id); %}
+
+### Verify by ID
+GET http://localhost:8080/api/companies/{{companyId}}
+
+###
+GET http://localhost:8080/api/workers/{{workerId}}
+
+###
+GET http://localhost:8080/api/jobs/{{jobId}}
+
+### List all
+GET http://localhost:8080/api/companies
+
+###
+GET http://localhost:8080/api/workers
+
+###
+GET http://localhost:8080/api/jobs
